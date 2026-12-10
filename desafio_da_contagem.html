@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio da Contagem | Matemática</title>
+<style>
+:root{--bg:#0b1224;--panel:#141f38;--panel2:#1b2b4b;--ink:#f5f7ff;--muted:#b7c4df;--blue:#56a6ff;--cyan:#54e0d0;--gold:#ffd166;--green:#5ee0a0;--red:#ff7d88}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#203c69 0,transparent 32%),radial-gradient(circle at 90% 85%,#173c48 0,transparent 30%),var(--bg);color:var(--ink);display:flex;justify-content:center;padding:24px}
+main{width:min(900px,100%)}
+header{text-align:center;margin:12px 0 22px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:.78rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:10px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--blue));background-clip:text;color:transparent}
+.subtitle{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,rgba(27,43,75,.97),rgba(17,29,53,.97));border:1px solid #34486d;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 55px #0005}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:.93rem}
+.pill{background:#263d63;border:1px solid #405b83;padding:8px 13px;border-radius:999px}
+.progress{height:10px;background:#0a1429;border-radius:20px;overflow:hidden;margin:18px 0 24px}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+h2{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.35;margin:0 0 18px}
+.tag{display:inline-block;color:#10203a;background:var(--gold);font-weight:900;font-size:.76rem;padding:5px 10px;border-radius:8px;margin-bottom:13px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{border:1px solid #42577b;background:#1a2b49;color:var(--ink);border-radius:14px;padding:15px;text-align:left;font-size:1rem;cursor:pointer;transition:.18s;min-height:62px}
+.answer:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px);background:#22395f}
+.answer:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.answer:disabled{cursor:default;opacity:.9}
+.answer.correct{background:#164b3c;border-color:var(--green)}
+.answer.wrong{background:#552d3a;border-color:var(--red)}
+.feedback{display:none;margin-top:18px;border-radius:14px;padding:16px;line-height:1.55}
+.feedback.show{display:block}
+.feedback.good{background:#123d35;border:1px solid #31866d}
+.feedback.bad{background:#482b38;border:1px solid #a95769}
+.feedback strong{display:block;margin-bottom:5px}
+.actions{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap}
+button.primary{border:0;border-radius:12px;background:linear-gradient(90deg,#45d6c6,#55a5ff);color:#08162a;font-weight:900;font-size:1rem;padding:13px 22px;cursor:pointer}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{border:1px solid #53698e;background:transparent;color:var(--ink);border-radius:12px;padding:12px 17px;cursor:pointer}
+.intro{text-align:center}
+.intro p{color:var(--muted);line-height:1.65;max-width:650px;margin:10px auto 22px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.rule{background:#0e1a31;border:1px solid #2e4265;border-radius:13px;padding:13px;color:var(--muted);font-size:.9rem}
+.rule b{display:block;color:var(--cyan);font-size:1.15rem;margin-bottom:4px}
+#result{text-align:center;display:none}
+#result h2{font-size:2rem}
+.score{font-size:3.5rem;font-weight:950;color:var(--gold);margin:10px}
+.resultText{color:var(--muted);line-height:1.6}
+.small{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;color:#8294b5;font-size:.8rem;margin:18px}
+@media(max-width:620px){body{padding:14px}.answers{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.actions{align-items:stretch}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="kicker">MISSÃO MATEMÁTICA • 3º ANO DO ENSINO MÉDIO</div>
+ <h1>DESAFIO DA CONTAGEM</h1>
+ <p class="subtitle">Pense, escolha a estratégia e conquiste pontos!</p>
+</header>
+
+<section class="panel intro" id="intro">
+ <div class="tag">SUA MISSÃO COMEÇA AGORA</div>
+ <h2>Você domina a arte de contar possibilidades?</h2>
+ <p>Resolva 10 desafios de Análise Combinatória. Identifique quando a ordem importa, quando não importa e qual estratégia de contagem utilizar. Cada resposta correta vale <b>100 pontos</b>.</p>
+ <div class="rules">
+  <div class="rule"><b>10 desafios</b>Questões progressivas</div>
+  <div class="rule"><b>05 minutos</b>Tempo total da missão</div>
+  <div class="rule"><b>1.000 pontos</b>Pontuação máxima</div>
+ </div>
+ <button class="primary" id="startBtn">INICIAR JOGO ▶</button>
+ <p class="small">Habilidade de referência: EM13MAT310</p>
+</section>
+
+<section class="panel" id="game" style="display:none">
+ <div class="topline">
+  <span class="pill" id="questionCount">Questão 1 de 10</span>
+  <span class="pill">⭐ Pontos: <span id="score">0</span></span>
+  <span class="pill">⏱️ <span id="timer">05:00</span></span>
+ </div>
+ <div class="progress"><div id="progressFill"></div></div>
+ <div class="tag" id="topic">PRINCÍPIO FUNDAMENTAL DA CONTAGEM</div>
+ <h2 id="question">Enunciado da questão</h2>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+ <div class="actions">
+  <span class="small" id="status">Selecione uma alternativa.</span>
+  <button class="primary" id="nextBtn" disabled>PRÓXIMA QUESTÃO →</button>
+ </div>
+</section>
+
+<section class="panel" id="result">
+ <div class="tag">MISSÃO CONCLUÍDA</div>
+ <h2 id="resultTitle">Parabéns!</h2>
+ <div class="score"><span id="finalScore">0</span><span style="font-size:1.2rem"> / 1.000</span></div>
+ <p class="resultText" id="resultMessage"></p>
+ <p class="resultText" id="resultStats"></p>
+ <button class="primary" id="restartBtn">JOGAR NOVAMENTE ↻</button>
+</section>
+<footer>Matemática • Análise Combinatória • Aprender é construir estratégias.</footer>
+</main>
+<script>
+const questions = [
+ {topic:"PRINCÍPIO FUNDAMENTAL DA CONTAGEM",q:"Uma pessoa tem 3 camisetas diferentes e 2 calças diferentes. Considerando que qualquer camiseta pode ser usada com qualquer calça, quantos looks distintos podem ser formados?",a:["5 looks","6 looks","8 looks","9 looks"],correct:1,explain:"Pelo princípio fundamental da contagem, multiplicamos as possibilidades de cada escolha: 3 camisetas × 2 calças = 6 looks."},
+ {topic:"ARRANJO",q:"Uma senha será formada por 4 algarismos distintos, escolhidos entre 1, 2, 3, 4 e 5. Quantas senhas podem ser criadas?",a:["20","60","120","625"],correct:2,explain:"A ordem dos algarismos altera a senha e não há repetição. Portanto: 5 × 4 × 3 × 2 = 120 senhas."},
+ {topic:"PERMUTAÇÃO SIMPLES",q:"De quantas maneiras diferentes 5 livros distintos podem ser organizados lado a lado em uma prateleira?",a:["25","60","100","120"],correct:3,explain:"Todos os 5 livros serão organizados e a ordem importa. Assim, temos uma permutação simples: 5! = 5 × 4 × 3 × 2 × 1 = 120."},
+ {topic:"COMBINAÇÃO",q:"Em uma turma com 8 estudantes, será formada uma equipe de 3 pessoas para representar a sala. Quantas equipes diferentes podem ser formadas?",a:["24","56","168","336"],correct:1,explain:"A ordem dos integrantes não altera a equipe. Usamos combinação: C(8,3) = 8!/(3!·5!) = (8 × 7 × 6)/(3 × 2 × 1) = 56."},
+ {topic:"ARRANJO",q:"Seis atletas disputam uma corrida. De quantas maneiras diferentes podem ser distribuídas as medalhas de ouro, prata e bronze, sem empates?",a:["18","56","120","720"],correct:2,explain:"A ordem importa, pois ouro, prata e bronze são posições diferentes. Temos A(6,3) = 6 × 5 × 4 = 120 possibilidades."},
+ {topic:"PERMUTAÇÃO COM REPETIÇÃO",q:"Quantos anagramas distintos podem ser formados com todas as letras da palavra MALA?",a:["6","8","12","24"],correct:2,explain:"São 4 letras, mas a letra A aparece 2 vezes. Logo, o número de anagramas distintos é 4!/2! = 24/2 = 12."},
+ {topic:"COMBINAÇÃO",q:"Uma sorveteria oferece 4 sabores. Um cliente deseja escolher 2 sabores diferentes para montar seu pedido. Quantas escolhas são possíveis, considerando que a ordem não importa?",a:["4","6","8","12"],correct:1,explain:"A ordem da escolha não importa e não há repetição. Portanto: C(4,2) = 4!/(2!·2!) = 6."},
+ {topic:"ARRANJO",q:"Sete estudantes concorrem aos cargos de presidente, vice-presidente e secretário. Nenhum estudante pode ocupar mais de um cargo. De quantas formas os cargos podem ser preenchidos?",a:["35","105","210","343"],correct:2,explain:"Os cargos são diferentes, então a ordem importa. Temos 7 opções para presidente, 6 para vice e 5 para secretário: 7 × 6 × 5 = 210."},
+ {topic:"PRINCÍPIO FUNDAMENTAL DA CONTAGEM",q:"Quantos números de 5 algarismos distintos podem ser formados usando apenas os algarismos 0, 1, 2, 3 e 4?",a:["24","48","96","120"],correct:2,explain:"O primeiro algarismo não pode ser zero: há 4 opções. Para as demais posições, restam 4, 3, 2 e 1 opções. Assim: 4 × 4 × 3 × 2 × 1 = 96."},
+ {topic:"COMBINAÇÃO",q:"Uma escola vai selecionar uma comissão de 4 estudantes entre 10 voluntários. Quantas comissões diferentes podem ser formadas?",a:["40","120","210","5.040"],correct:2,explain:"A comissão não possui cargos diferentes, portanto a ordem não importa. C(10,4) = 10!/(4!·6!) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 210."}
+];
+let index=0,score=0,correctCount=0,timeLeft=300,timerId=null,answered=false;
+const $=id=>document.getElementById(id);
+function startGame(){
+ index=0;score=0;correctCount=0;timeLeft=300;answered=false;
+ $("intro").style.display="none";$("result").style.display="none";$("game").style.display="block";
+ $("score").textContent=score;showQuestion();updateTimer();clearInterval(timerId);
+ timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerId);finishGame(true)}},1000);
+}
+function updateTimer(){
+ const m=Math.floor(timeLeft/60),s=timeLeft%60;
+ $("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function showQuestion(){
+ answered=false;
+ const q=questions[index];
+ $("questionCount").textContent=`Questão ${index+1} de ${questions.length}`;
+ $("progressFill").style.width=(index/questions.length*100)+"%";
+ $("topic").textContent=q.topic;$("question").textContent=q.q;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("status").textContent="Selecione uma alternativa.";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"VER RESULTADO →":"PRÓXIMA QUESTÃO →";
+ $("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="answer";
+  b.textContent=String.fromCharCode(65+i)+") "+answer;
+  b.addEventListener("click",()=>chooseAnswer(i));$("answers").appendChild(b);
+ });
+}
+function chooseAnswer(choice){
+ if(answered)return;answered=true;
+ const q=questions[index],buttons=[...$("answers").children],good=choice===q.correct;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");if(i===choice&&!good)b.classList.add("wrong")});
+ const fb=$("feedback");fb.className="feedback show "+(good?"good":"bad");
+ fb.innerHTML=`<strong>${good?"✓ Muito bem! Você acertou e ganhou 100 pontos.":"✗ Não foi dessa vez! Vamos compreender o raciocínio."}</strong>${q.explain}`;
+ if(good){score+=100;correctCount++;$("score").textContent=score}
+ $("status").textContent=good?"Resposta correta!":"Revise a explicação e siga em frente.";
+ $("nextBtn").disabled=false;
+}
+function nextQuestion(){
+ if(!answered)return;
+ index++;
+ if(index>=questions.length){finishGame(false)}else{showQuestion()}
+}
+function finishGame(outOfTime){
+ clearInterval(timerId);$("game").style.display="none";$("result").style.display="block";
+ $("progressFill").style.width="100%";$("finalScore").textContent=score;
+ let title,message;
+ if(score>=800){title="🏆 Excelente desempenho!";message="Você demonstrou ótimo domínio das estratégias de contagem. Continue explorando diferentes formas de resolver problemas."}
+ else if(score>=500){title="⭐ Boa missão!";message="Você está no caminho certo. Revise as situações em que a ordem dos elementos altera ou não o resultado."}
+ else{title="💡 Continue praticando!";message="Errar também faz parte da aprendizagem. Retome as explicações e observe a diferença entre arranjo, permutação e combinação."}
+ $("resultTitle").textContent=outOfTime?"⏱️ Tempo encerrado!":title;
+ $("resultMessage").textContent=(outOfTime?"O tempo terminou. ":"")+message;
+ $("resultStats").textContent=`Você acertou ${correctCount} de ${questions.length} questões.${outOfTime?" A missão foi encerrada pelo limite de tempo.":""}`;
+}
+$("startBtn").addEventListener("click",startGame);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("restartBtn").addEventListener("click",startGame);
+</script>
+</body>
+</html>
